@@ -26,6 +26,15 @@ English   pls fix teh bug in `foo()` but dont change the tests
        -> Please fix the bug in `foo()`, but don't change the tests.
 ```
 
+## Why
+
+- **You mix English in anyway.** Identifiers, error messages, tool names: after a while every prompt
+  is half English. Switching the input method for each word gets old, so sometimes you just type the
+  whole thing in rough English. Either way, Ctrl+G turns it into clean English.
+- **The agent's context stays clean.** The rewrite is a separate API call that runs before the prompt
+  is sent. The coding agent never sees the rough draft, so it spends nothing working out what you
+  meant, and the session carries only the clean version from then on.
+
 ## What it does
 
 | Draft | Result |
@@ -149,6 +158,12 @@ python3 test_prompt_translate.py
 ```
 
 They run offline: the network is faked.
+
+## Ideas and contributions
+
+Issues and pull requests are welcome. One idea nobody has built yet: a mode that turns a vague
+prompt into a structured one (goal, scope, what done looks like) without inventing facts the
+draft does not contain.
 
 ## License
 
